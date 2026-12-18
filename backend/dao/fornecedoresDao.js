@@ -56,6 +56,36 @@ class FornecedorDao {
             return await db.Fornecedores.findOne({where: {id: _id}});
     }
 
+    count = async() => {
+        return await db.Fornecedores.count();
+    }
+
+    findByPages = async(page, quantidadeDeFornecedores) =>{
+        const limit = 10;
+        const quantidadePaginas = Math.ceil(quantidadeDeFornecedores / limit);
+        const offset = (page - 1) * limit;
+        const fornecedores = await db.Fornecedores.findAll({limit: limit, offset: offset});
+        return {fornecedores, quantidadePaginas};
+    }
+
+    findAll = async() =>{        
+        return await db.Fornecedores.findAll();         
+    }
+
+    findFornecedorProduto = async(_id) =>{
+        return await db.Fornecedores.findOne({where: {id: _id}, include:{
+            model: db.Produtos,
+            as: "produtos",
+            through:{
+                attributes:[]
+            } 
+        }})
+    }
+
+    findByEmail = async(_email) => {
+        return await db.Fornecedores.findOne({where: {email: _email}})
+    }
+
     findByCnpj = async(_CNPJ) =>{
         return await db.Fornecedores.findOne({where: {CNPJ: _CNPJ}})
     }

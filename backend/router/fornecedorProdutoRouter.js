@@ -15,7 +15,7 @@ router.post("/", async (req, res) => {
 
 router.put("/:id_fornecedor/:id_produto", async (req, res) => {
     try{
-        await fornecedorProdutoServices.atualizarAssociacao(req.body, Number(req.params.id_fornecedor), Number(req.params.id_produto));        
+        await fornecedorProdutoServices.atualizarAssociacao(req.body, req.params.id_fornecedor, req.params.id_produto);        
         res.status(200).json({mensagem: "Associação atualizado com sucesso"});
     } catch(error){
         if(error.statusCode){return res.status(error.statusCode).json({mensagem: error.message});}

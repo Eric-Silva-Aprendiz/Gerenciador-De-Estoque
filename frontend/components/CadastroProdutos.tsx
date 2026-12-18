@@ -1,0 +1,60 @@
+'use client'
+import React from 'react'
+import { useState } from "react";
+import { createProduto } from "@/services/client"
+
+export default function CadastroProdutos() {
+  const [categoria, setCategoria] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  async function Submit(e:React.SubmitEvent) {
+        e.preventDefault();
+        setLoading(true);
+            
+        const formData = new FormData(e.target);
+        const inputNome = formData.get("nome");
+        const inputCodigo = formData.get("codigo");
+        const inputDescricao = formData.get("descricao");
+        const inputQuantidade = formData.get("quantidade");
+        const inputPreco = formData.get("preco");        
+        const inputCategoria = formData.get("categoria");
+        const inputData = formData.get("data");                                 
+        
+        const json = await createProduto({nome: String(inputNome), codigo_de_Barras: String(inputCodigo), descricao: String(inputDescricao), quantidade: Number(inputQuantidade), categoria: String(inputCategoria), preco: Number(inputPreco), data_de_validade: String(inputData)});    
+        if((json.status == 201)){                        
+            alert("Produto cadastrado com sucesso");
+            setLoading(false);
+        } else{                      
+            alert(`status: ${json.status} ${json.dados.mensagem}`);
+            setLoading(false);
+        }
+        
+    }
+  
+
+  return (
+    <div className="bg-white rounded-lg shadow-lg p-8">
+        <div className="flex flex-col items-center justify-center">            
+                <h1 className="text-2xl font-semibold mb-4">Cadastro de Produto</h1>            
+                <form onSubmit={Submit} className= "flex flex-col text-left">
+                    <label className="font-semibold" htmlFor="nome">Nome do produto:</label>
+                    <input className="flex-1 border-2 border-green-800 rounded p-1" type = 'text' id = 'nome' name = "nome" placeholder = 'insira o nome do produto' required/><br/>
+                    <label className="font-semibold" htmlFor="codigo">Código de Barras:</label>
+                    <input className="flex-1 border-2 border-green-800 rounded p-1" type = 'text' id = "codigo" name = "codigo" placeholder = 'insira o código de barras'/><br/>                    
+                    <label className="font-semibold" htmlFor="descricao">Descrição:</label>                    
+                    <textarea className="flex-1 border-2 border-green-800 rounded p-1" id ='descricao' name = "descricao" rows = {5} cols = {40} placeholder = "Descreva brevemente o produto"/><br/>
+                    <label className="font-semibold" htmlFor="quantidade">Quantidade em estoque:</label>
+                    <input className="flex-1 border-2 border-green-800 rounded p-1" type = 'number' id = "quantidade" name = "quantidade" placeholder = 'Quantidade disponnivel'/><br/>
+                    <label className="font-semibold" htmlFor="preco">Preço:</label>
+                    <input className="flex-1 border-2 border-green-800 rounded p-1" type = 'number' id = "preco" name = "preco" placeholder = 'insira o preço do produto'/><br/>
+                    <label className="font-semibold" htmlFor="categoria">Categoria:</label>
+                    <select className="font-semibold flex-1 border-2 border-green-800 rounded p-1" id = "categoria" name = "categoria" value = {categoria} onChange={(e) => setCategoria(e.target.value)} required><option className="font-semibold checked:bg-green-600 checked:text-white" value = "">Selecione uma Categoria</option><option className="font-semibold checked:bg-green-600 checked:text-white" value = "Eletrônico">Eletrônico</option><option className="font-semibold checked:bg-green-600 checked:text-white" value = "Vestuário">Vestuário</option><option className="font-semibold checked:bg-green-600 checked:text-white" value = "Alimentos">Alimentos</option></select><br/>
+                    <label className="font-semibold" htmlFor="data">Data de Validade:</label>
+                    <input className="flex-1 border-2 border-green-800 rounded p-1" type = 'date' id = "data" name = "data" placeholder = 'insira data de validade' required = {categoria === "Alimentos"}/><br/>
+                    <button className="flex flex-col justify-center items-center bg-green-400 rounded font-semibold text-white p-2 hover:bg-green-600" type = 'submit' > {loading ? ( <div className="w-3 h-3 border-4 border-white border-t-transparent rounded-full animate-spin"></div> ) : ( "Cadastrar" )} </button>                    
+                </form>
+            </div>
+        
+    </div>
+  )
+}

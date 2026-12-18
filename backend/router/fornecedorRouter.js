@@ -36,6 +36,29 @@ router.delete("/:id", async (req, res) => {
     }
 });
 
+router.get("/all", async (req, res) => {
+    try{
+        const fornecedores = await fornecedorServices.retornarFornecedores();
+        res.status(201).json({fornecedores});
+    } catch(error){
+        if(error.statusCode){return res.status(error.statusCode).json({mensagem: error.message});}
+        console.error(error);
+        res.status(500).json({mensagem: "erro interno no servidor"});
+    }
+});
+
+router.get("/", async (req, res) => { 
+    try{
+        const page = Number(req.query.page) || 1;
+        const {fornecedores, quantidadePaginas} = await fornecedorServices.retornarFornecedoresPorPaginas(page);
+        res.status(201).json({fornecedores, quantidadePaginas});
+    } catch(error){
+        if(error.statusCode){return res.status(error.statusCode).json({mensagem: error.message});}
+        console.error(error);
+        res.status(500).json({mensagem: "erro interno no servidor"});
+    }
+});
+
 router.get("/:id", async (req, res) => {
     try{
         const fornecedor = await fornecedorServices.retornarFornecedor(Number(req.params.id));        

@@ -55,6 +55,28 @@ class ProdutoDao{
     find = async(_id) =>{
         return await db.Produtos.findOne({where: {id: _id}});
     } 
+
+    count = async() => {
+        return await db.Produtos.count();
+    }
+
+    findProdutoFornecedor = async(_id) =>{
+        return await db.Produtos.findOne({where: {id: _id}, include:{
+            model: db.Fornecedores,
+            as: "fornecedores",
+            through:{
+                attributes:[]
+            } 
+        }})
+    }
+
+    findAll = async(page, quantidadeDeProdutos) =>{
+        const limit = 10;
+        const quantidadePaginas = Math.ceil(quantidadeDeProdutos / limit);
+        const offset = (page - 1) * limit;
+        const produtos = await db.Produtos.findAll({limit: limit, offset: offset});
+        return {produtos, quantidadePaginas}
+    }
     
     findCodigoDeBarras = async(_codigoDeBarras) => {
         return await db.Produtos.findOne({where:{codigo_de_barras: _codigoDeBarras}});

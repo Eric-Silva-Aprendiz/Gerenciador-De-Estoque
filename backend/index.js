@@ -1,6 +1,4 @@
 require('dotenv').config({quiet: true});
-const express = require('express');
-//const cors = require('cors');
 const port = 3000;
 const app = require("./app.js");
 
