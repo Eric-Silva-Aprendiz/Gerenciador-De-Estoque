@@ -10,71 +10,144 @@
   "schemes": [
     "http"
   ],
+  "definitions":{
+    "Produto":{
+      "type": "object",
+      "properties":{
+        "nome": {"type": "string", "description": "Nome do produto", "example": "TV"},
+        "descricao": {"type": "string", "description": "Descrição do produto", "example": "Aparelho televisivo"},
+        "quantidade": {"type": "integer", "description": "Qunatidade de Produtos", "example": 20},
+        "preco": {"type": "integer", "description": "Preço do Produto", "example": 50},
+        "categoria": {"type": "string", "description": "Categoria do Produto", "example": "Eletronico"},
+        "data_de_validade": {"type": "Date", "description": "Data de Produto", "example": "2026-12-10 18:23:44"},
+        "codigo_de_Barras": {"type": "string", "description": "Data de Produto", "example": "231456"}
+      }
+    },
+    "ProdutoAtualização":{
+      "type": "object",
+      "properties":{
+        "nome_produto": {"type": "string", "description": "Nome do produto", "example": "TV"},
+        "nome": {"type": "string", "description": "Nome do produto", "example": "TV"},
+        "descricao": {"type": "string", "description": "Descrição do produto", "example": "Aparelho televisivo"},
+        "quantidade": {"type": "integer", "description": "Qunatidade de Produtos", "example": 10},
+        "preco": {"type": "integer", "description": "Preço do Produto", "example": 40},
+        "categoria": {"type": "string", "description": "Categoria do Produto", "example": "Eletronico"},
+        "data_de_validade": {"type": "Date", "description": "Data de Produto", "example": "2026-12-10 18:23:44"},
+        "codigo_de_Barras": {"type": "string", "description": "Data de Produto", "example": "231456"}
+      }
+    },
+    "Fornecedores":{
+      "type": "object",
+      "properties":{        
+        "nome": {"type": "string", "description": "Nome do fornecedor", "example": "Casas Bahia"},
+        "CNPJ": {"type": "string", "description": "CNPJ do fornecedor", "example": "23-234-322/1234-23"},
+        "endereco": {"type": "string", "description": "Endereço do fornecedor", "example": "Largo do Machado, 1738 – Canhotinho"},
+        "telefone": {"type": "string", "description": "Telefone do fornecedor", "example": "(61) 99789-3981"},
+        "email": {"type": "string", "description": "Email do fornecedor", "example": "CasasBahia@gmail.com"},
+        "nome_do_contato_principal": {"type": "string", "description": "Nome do fornecedor", "example": "Cassio"}                      
+      }
+    },
+    "FornecedoresAtualização":{
+      "type": "object",
+      "properties":{
+        "nome_fornecedor": {"type": "string", "description": "Nome do fornecedor", "example": "Casas Bahia"},
+        "nome": {"type": "string", "description": "Nome do fornecedor", "example": "Casas Bahia"},
+        "CNPJ": {"type": "string", "description": "CNPJ do fornecedor", "example": "23-234-322/1234-23"},
+        "endereco": {"type": "string", "description": "Endereço do fornecedor", "example": "Largo do Machado, 1738 – Canhotinho"},
+        "telefone": {"type": "string", "description": "Telefone do fornecedor", "example": "(61) 99789-3981"},
+        "email": {"type": "string", "description": "Email do fornecedor", "example": "CasasBahia@gmail.com"},
+        "nome_do_contato_principal": {"type": "string", "description": "Nome do fornecedor", "example": "Cassio"}                      
+      }
+    },
+    "Assoiciação":{
+      "type": "object",
+      "properties":{
+        "nome_fornecedor": {"type": "string", "description": "Nome do fornecedor", "example": "Casas Bahia"},
+        "id_fornecedor": {"type": "integer", "description": "Id do fornecedor", "example": 1},
+        "nome_produto": {"type": "string", "description": "Nome do produto", "example": "TV"},
+        "id_produto": {"type": "integer", "description": "Id do produto", "example": 1}        
+      }
+    }      
+  },
   "paths": {
-    "/": {
-      "post": {
-        "description": "",
+    "/api/fornecedor/":{
+      "post":{
+        "description": "Cadastra um fornecedor",
+        "parameters": [         
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+                "$ref": "#/definitions/Fornecedores"
+              }
+            }
+        ],
         "responses": {
           "201": {
-            "description": "Created"
+            "description": "OK"
+          },          
+          "400":{
+            "description": "Os dados não foram enviados ou são inválidos"
+          },
+          "409":{
+            "description": "Alguma informação unica ja consta no banco de dados"
           },
           "500": {
             "description": "Internal Server Error"
           }
         }
       },
-      "get": {
-        "description": "",
+      "get":{
+        "description": "Retorna os fornecedores em paginas",
         "parameters": [
           {
             "name": "page",
             "in": "query",
-            "type": "string"
-          }
+            "required": false,
+            "type": "number",
+            "description": "Número da página desejada. O valor padrão é 1"
+          }          
         ],
         "responses": {
           "201": {
-            "description": "Created"
-          },
+            "description": "OK"
+          },                     
           "500": {
             "description": "Internal Server Error"
           }
         }
       }
     },
-    "/{id}": {
+    "/api/fornecedor/{id}": {
       "put": {
-        "description": "",
+        "description": "Atualiza o fornecedor",
         "parameters": [
           {
             "name": "id",
             "in": "path",
             "required": true,
-            "type": "string"
-          }
+            "type": "number"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+                "$ref": "#/definitions/FornecedoresAtualização"
+              }
+            }
         ],
         "responses": {
           "200": {
             "description": "OK"
           },
-          "500": {
-            "description": "Internal Server Error"
-          }
-        }
-      },
-      "delete": {
-        "description": "",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "type": "string"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
+          "404":{
+            "description": "Fornecedor não foi encontrado"
+          },
+          "400":{
+            "description": "Os dados não foram enviados ou são inválidos"
+          },
+          "409":{
+            "description": "Alguma informação unica ja consta no banco de dados"
           },
           "500": {
             "description": "Internal Server Error"
@@ -82,18 +155,49 @@
         }
       },
       "get": {
-        "description": "",
+        "description": "Retorna um fornecedor especifico",
         "parameters": [
           {
             "name": "id",
             "in": "path",
             "required": true,
-            "type": "string"
+            "type": "number"
           }
         ],
         "responses": {
           "201": {
-            "description": "Created"
+            "description": "Ok"
+          },
+          "400":{
+            "description": "O id não foi enviado ou é invalido"
+          },
+           "404":{
+            "description": "Fornecedor não foi encontrado"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      },
+      "delete":{
+        "description": "deleta um fornecedor especifico",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "number"
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Ok"
+          },
+          "400":{
+            "description": "O id não foi enviado ou é invalido"
+          },
+           "404":{
+            "description": "Fornecedor não foi encontrado"
           },
           "500": {
             "description": "Internal Server Error"
@@ -101,116 +205,327 @@
         }
       }
     },
-    "/all": {
+    "/api/fornecedor/all":{
       "get": {
-        "description": "",
+        "description": "Retorna todos os fornecedor",        
         "responses": {
           "201": {
-            "description": "Created"
-          },
+            "description": "Ok"
+          },          
           "500": {
             "description": "Internal Server Error"
           }
         }
       }
-    },
-    "/fornecedores/{id}": {
-      "get": {
-        "description": "",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "type": "string"
-          }
-        ],
-        "responses": {
-          "201": {
-            "description": "Created"
-          },
-          "500": {
-            "description": "Internal Server Error"
-          }
+    }, 
+        
+    "/api/produto/fornecedores/{id}": {
+    "get": {
+      "description": "Retorna os dados de um produto e seus fornecedores com base no ID informado",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "number"
         }
-      }
-    },
-    "/{id_fornecedor}/{id_produto}": {
-      "put": {
-        "description": "",
-        "parameters": [
-          {
-            "name": "id_fornecedor",
-            "in": "path",
-            "required": true,
-            "type": "string"
-          },
-          {
-            "name": "id_produto",
-            "in": "path",
-            "required": true,
-            "type": "string"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          },
-          "500": {
-            "description": "Internal Server Error"
-          }
-        }
-      },
-      "delete": {
-        "description": "",
-        "parameters": [
-          {
-            "name": "id_fornecedor",
-            "in": "path",
-            "required": true,
-            "type": "string"
-          },
-          {
-            "name": "id_produto",
-            "in": "path",
-            "required": true,
-            "type": "string"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          },
-          "500": {
-            "description": "Internal Server Error"
-          }
-        }
-      },
-      "get": {
-        "description": "",
-        "parameters": [
-          {
-            "name": "id_fornecedor",
-            "in": "path",
-            "required": true,
-            "type": "string"
-          },
-          {
-            "name": "id_produto",
-            "in": "path",
-            "required": true,
-            "type": "string"
-          }
-        ],
-        "responses": {
-          "201": {
-            "description": "Created"
-          },
-          "500": {
-            "description": "Internal Server Error"
-          }
+      ],      
+      "responses": {
+        "200": {
+          "description": "Produto e fornecedores retornados com sucesso"
+        },
+        "400": {
+          "description": "ID inválido"
+        },
+        "404": {
+          "description": "Produto não encontrado"
+        },
+        "500": {
+          "description": "Erro interno no servidor"
         }
       }
     }
+    },
+    "/api/produto/": {
+      "get": {
+        "description": "Retorna os produtos em paginas",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "type": "number",
+            "description": "Número da página desejada. O valor padrão é 1"
+          }
+        ],        
+        "responses": {
+          "200": {
+            "description": "Produtos listados com sucesso, incluindo a quantidade de páginas"
+          },          
+          "500": {
+            "description": "Erro interno no servidor"
+          }
+        }
+      },
+
+      "post": {
+        "description": "Cadastra um novo produto",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/Produto"
+            }
+          }
+        ],        
+        "responses": {
+          "201": {
+            "description": "Produto cadastrado com sucesso"
+          },
+          "400": {
+            "description": "Dados inválidos ou inexistentes"
+          },
+          "409": {
+            "description": "Alguma informação unica ja consta no banco de dados"
+          },          
+          "500": {
+            "description": "Erro interno no servidor"
+          }
+        }
+      }
+    },
+    "/api/produto/{id}": {
+      "get": {
+        "description": "Retorna um produto com base no ID informado",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "number"
+          }
+        ],     
+        "responses": {
+          "200": {
+            "description": "Produto retornado com sucesso"
+          },
+          "400": {
+            "description": "ID inválido"
+          },
+          "404": {
+            "description": "Produto não encontrado"
+          },
+          "500": {
+            "description": "Erro interno no servidor"
+          }
+        }
+      },
+
+      "put": {
+        "description": "Atualiza os dados de um produto com base no ID informado",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "number"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/ProdutoAtualização"
+            }
+          }
+        ],      
+        "responses": {
+          "200": {
+            "description": "Produto atualizado com sucesso"
+          },
+          "400": {
+            "description": "Dados inválidos ou inexistentes"
+          },
+          "404": {
+            "description": "Produto não encontrado"
+          },
+          "409": {
+            "description": "Alguma informação unica ja consta no banco de dados"
+          },
+          "500": {
+            "description": "Erro interno no servidor"
+          }
+        }
+      },
+
+      "delete": {
+        "description": "Deleta um produto com base no ID informado",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "number"
+          }
+        ],     
+        "responses": {
+          "200": {
+            "description": "Produto deletado com sucesso"
+          },
+          "400": {
+            "description": "ID inválido"
+          },
+          "404": {
+            "description": "Produto não encontrado"
+          },          
+          "500": {
+            "description": "Erro interno no servidor"
+          }
+        }
+      }
+    },
+
+    "/api/associacao/": {
+    "post": {
+      "description": "Cria uma associação entre um fornecedor e um produto",
+      "parameters": [
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "schema": {
+            "$ref": "#/definitions/Assoiciação"
+          }
+        }
+      ],      
+      "responses": {
+        "201": {
+          "description": "Fornecedor associado com sucesso ao produto"
+        },
+        "400": {
+          "description": "Dados inválidos ou inexistentes"
+        },
+        "404": {
+          "description": "Fornecedor ou produto não encontrado"
+        },
+        "409": {
+          "description": "Associação já existente ou conflito de relacionamento"
+        },        
+        "500": {
+          "description": "Erro interno no servidor"
+        }
+      }
+    }
+  },
+    "/api/associacao/{id_fornecedor}/{id_produto}": {
+    "get": {
+      "description": "Retorna uma associação entre fornecedor e produto com base nos IDs informados",
+      "parameters": [
+        {
+          "name": "id_fornecedor",
+          "in": "path",
+          "required": true,
+          "type": "number"
+        },
+        {
+          "name": "id_produto",
+          "in": "path",
+          "required": true,
+          "type": "number"
+        }
+      ],     
+      "responses": {
+        "200": {
+          "description": "Associação retornada com sucesso"
+        },
+        "400": {
+          "description": "IDs inválidos"
+        },
+        "404": {
+          "description": "Associação não encontrada"
+        },
+        "500": {
+          "description": "Erro interno no servidor"
+        }
+      }
+    },
+
+    "put": {
+      "description": "Atualiza uma associação entre fornecedor e produto com base nos IDs informados",
+      "parameters": [
+        {
+          "name": "id_fornecedor",
+          "in": "path",
+          "required": true,
+          "type": "number"
+        },
+        {
+          "name": "id_produto",
+          "in": "path",
+          "required": true,
+          "type": "number"
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "schema": {
+            "$ref": "#/definitions/Assoiciação"
+          }
+        }
+      ],      
+      "responses": {
+        "200": {
+          "description": "Associação atualizada com sucesso"
+        },
+        "400": {
+          "description": "Dados ou IDs inválidos"
+        },
+        "404": {
+          "description": "Associação não encontrada"
+        },
+        "409": {
+          "description": "Conflito ao atualizar a associação"
+        },        
+        "500": {
+          "description": "Erro interno no servidor"
+        }
+      }
+    },
+
+    "delete": {
+      "description": "Deleta uma associação entre fornecedor e produto com base nos IDs informados",
+      "parameters": [
+        {
+          "name": "id_fornecedor",
+          "in": "path",
+          "required": true,
+          "type": "number"
+        },
+        {
+          "name": "id_produto",
+          "in": "path",
+          "required": true,
+          "type": "number"
+        }
+      ],      
+      "responses": {
+        "200": {
+          "description": "Associação deletada com sucesso"
+        },
+        "400": {
+          "description": "IDs inválidos"
+        },
+        "404": {
+          "description": "Associação não encontrada"
+        },
+        "500": {
+          "description": "Erro interno no servidor"
+        }
+      }
+    }
+  }
   }
 }
